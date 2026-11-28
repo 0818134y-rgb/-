@@ -1,0 +1,1 @@
+{"name": "CQB Tactical Simulator", "short_name": "CQB", "start_url": "game.html", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#07090c", "theme_color": "#0e1116", "icons": [{"src": "img/icon.png", "sizes": "192x192 512x512", "type": "image/png", "purpose": "any"}]}
