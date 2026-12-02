@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0d1718">
+<link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="霧路"><link rel="apple-touch-icon" href="img/icon.png"><link rel="icon" href="img/icon.png">
+<title>霧路 KIRIMICHI</title>
+<style>
+html,body{margin:0;height:100%;background:#0b1417;color:#e8edf2;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+.w{min-height:100%;display:flex;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.c{width:min(380px,92vw);background:#101b1e;border:1px solid #a7b5ad33;border-radius:14px;padding:22px;box-shadow:0 10px 40px #000a}
+h1{margin:0 0 4px;font-size:20px;letter-spacing:.06em}p{margin:0 0 16px;color:#9aa6b2;font-size:13px}
+input{width:100%;box-sizing:border-box;font-size:18px;padding:12px;border-radius:10px;border:1px solid #3a4654;background:#0b0f14;color:#fff;outline:none}
+input:focus{border-color:#d9bf86}button{margin-top:12px;width:100%;font-size:17px;font-weight:700;padding:12px;border:0;border-radius:10px;background:#d9bf86;color:#1a1408}
+.e{color:#ff7a6a;font-size:13px;min-height:18px;margin-top:8px}.v{margin-top:10px;color:#56606a;font-size:11px;text-align:right}
+</style></head><body><div class="w"><form class="c" id="f" autocomplete="off">
+<h1>霧路 KIRIMICHI</h1><p>パスワードを入れてください</p>
+<input id="p" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="パスワード" autofocus>
+<button>入る</button><div class="e" id="e"></div><div class="v">v2.0.1</div></form></div>
+<script>
+var H='6bfab308e23b46ebdd3d62c19b6fc027419c3480e8d74bc31010ce1b03114404',S='kirimichi:',K='kirimichi.siteAuth';
+try{if(localStorage.getItem(K)===H)location.replace('game.html')}catch(e){}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
+// crypto.subtle が使えない時（http など）の SHA-256
+function sha256(s){function r(n,x){return(x>>>n)|(x<<(32-n))}var k=[],h=[],i,j,p=2;for(i=0;i<64;p++){for(j=2;j*j<=p;j++)if(p%j==0)break;if(j*j>p){if(i<8)h[i]=(Math.pow(p,.5)*4294967296)|0;k[i++]=(Math.pow(p,1/3)*4294967296)|0}}
+var b=unescape(encodeURIComponent(s)),l=b.length*8,w=[];for(i=0;i<b.length;i++)w[i>>2]|=b.charCodeAt(i)<<((3-i%4)*8);w[l>>5]|=0x80<<(24-l%32);w[((l+64>>9)<<4)+15]=l;
+for(i=0;i<w.length;i+=16){var a=h.slice(0),W=[];for(j=0;j<64;j++){if(j<16)W[j]=w[i+j]|0;else{var x=W[j-15],y=W[j-2];W[j]=(W[j-16]+(r(7,x)^r(18,x)^(x>>>3))+W[j-7]+(r(17,y)^r(19,y)^(y>>>10)))|0}
+var t1=(a[7]+(r(6,a[4])^r(11,a[4])^r(25,a[4]))+((a[4]&a[5])^(~a[4]&a[6]))+k[j]+W[j])|0,t2=((r(2,a[0])^r(13,a[0])^r(22,a[0]))+((a[0]&a[1])^(a[0]&a[2])^(a[1]&a[2])))|0;a=[(t1+t2)|0].concat(a);a[4]=(a[4]+t1)|0;a.pop()}for(j=0;j<8;j++)h[j]=(h[j]+a[j])|0}
+return h.map(function(v){return('00000000'+(v>>>0).toString(16)).slice(-8)}).join('')}
+function check(pw){var s=S+pw;if(window.crypto&&crypto.subtle&&window.TextEncoder)return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(hex);return Promise.resolve(sha256(s))}
+document.getElementById('f').onsubmit=function(ev){ev.preventDefault();var v=document.getElementById('p').value;check(v).then(function(x){if(x===H){try{localStorage.setItem(K,H)}catch(e){}location.replace('game.html')}else{document.getElementById('e').textContent='パスワードが違います'}})};
+</script></body></html>
