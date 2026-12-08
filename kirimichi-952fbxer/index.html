@@ -15,10 +15,10 @@ input:focus{border-color:#d9bf86}button{margin-top:12px;width:100%;font-size:17p
 </style></head><body><div class="w"><form class="c" id="f" autocomplete="off">
 <h1>霧路 KIRIMICHI</h1><p>パスワードを入れてください</p>
 <input id="p" type="password" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="パスワード" autofocus>
-<button>入る</button><div class="e" id="e"></div><div class="v">v3.1.3</div></form></div>
+<button>入る</button><div class="e" id="e"></div><div class="v">v3.1.4</div></form></div>
 <script>
 var H='6bfab308e23b46ebdd3d62c19b6fc027419c3480e8d74bc31010ce1b03114404',S='kirimichi:',K='kirimichi.siteAuth';
-function go(){var d='v3.1.3';try{fetch('ver.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():d}).then(function(v){location.replace('game.html?v='+encodeURIComponent((v||d).trim()))}).catch(function(){location.replace('game.html?v='+d)})}catch(e){location.replace('game.html?v='+d)}}
+function go(){var d='v3.1.4';try{fetch('ver.txt',{cache:'no-store'}).then(function(r){return r.ok?r.text():d}).then(function(v){location.replace('game.html?v='+encodeURIComponent((v||d).trim()))}).catch(function(){location.replace('game.html?v='+d)})}catch(e){location.replace('game.html?v='+d)}}
 try{if(localStorage.getItem(K)===H)go()}catch(e){}
 function hex(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')}
 // crypto.subtle が使えない時（http など）の SHA-256
